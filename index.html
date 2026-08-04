@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10031f" />
+  <meta name="description" content="LexiVoc is a magical word puzzle game. Spin the letter wheel, hunt hidden words, grow your word collection and complete daily challenges." />
+  <title>LexiVoc — Word Wheel & Puzzle Game</title>
+  <style>
+    :root{
+      --bg:#10031f;
+      --panel:rgba(36,16,57,.72);
+      --line:rgba(255,216,107,.14);
+      --text:#fdf8ec;
+      --muted:#cfc3e2;
+      --gold:#ffd86b;
+      --gold-deep:#e9c46a;
+      --cream:#f7e7bb;
+      --violet:#8d4dff;
+      --magenta:#e83e9c;
+      --green:#5fc94f;
+      --blue:#3f7bff;
+      --orange:#ff9d3b;
+      --shadow:0 24px 70px rgba(24,10,51,.5);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(255,216,107,.12), transparent 26%),
+        radial-gradient(circle at 82% 22%, rgba(232,62,156,.12), transparent 28%),
+        radial-gradient(circle at 52% 72%, rgba(141,77,255,.16), transparent 32%),
+        linear-gradient(180deg,#241039 0%,#10031f 52%,#05020b 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none; opacity:.32;
+      background-image:
+        radial-gradient(circle,rgba(255,240,200,.9) 0 1px,transparent 1.4px),
+        radial-gradient(circle,rgba(255,216,107,.65) 0 1px,transparent 1.5px);
+      background-size:38px 38px,63px 63px;
+      background-position:0 0,18px 12px;
+      mask-image:linear-gradient(to bottom,black,transparent 95%);
+    }
+    a{color:inherit}
+    .container{width:min(1160px,calc(100% - 36px));margin:auto}
+    nav{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(18px);
+      background:rgba(16,3,31,.66);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850}
+    .brand img{width:44px;height:44px;border-radius:13px;box-shadow:0 0 28px rgba(255,216,107,.35)}
+    .brand span{
+      font-size:22px;
+      background:linear-gradient(90deg,var(--cream),var(--gold),var(--orange),var(--magenta));
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .nav-links{display:flex;gap:22px;align-items:center}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700}
+    .nav-links a:hover{color:#fff}
+    .nav-cta{
+      padding:11px 16px;border-radius:999px;
+      background:linear-gradient(135deg,var(--gold),var(--orange));
+      color:#241039!important;box-shadow:0 10px 30px rgba(255,216,107,.28)
+    }
+    .hero{
+      display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:64px;
+      min-height:760px;padding:88px 0 72px;position:relative
+    }
+    .hero-copy{position:relative;z-index:2}
+    .hero-brand{
+      display:flex;align-items:center;gap:15px;margin-bottom:22px
+    }
+    .hero-brand img{
+      width:74px;height:74px;object-fit:cover;border-radius:21px;
+      box-shadow:0 18px 45px rgba(0,0,0,.34),0 0 32px rgba(255,216,107,.3);
+      border:1px solid rgba(255,216,107,.24)
+    }
+    .hero-brand-text strong{
+      display:block;font-size:26px;line-height:1;
+      background:linear-gradient(90deg,var(--cream),var(--gold),var(--orange),var(--magenta));
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero-brand-text span{
+      display:block;margin-top:8px;color:var(--muted);font-size:14px;font-weight:700
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border:1px solid rgba(255,216,107,.22);
+      border-radius:999px;background:rgba(255,216,107,.06);
+      color:var(--cream);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase
+    }
+    h1{font-size:clamp(48px,7vw,88px);line-height:.98;margin:22px 0 18px;letter-spacing:-.055em}
+    h1 span{
+      display:block;background:linear-gradient(90deg,var(--gold) 0%,var(--orange) 30%,var(--magenta) 62%,var(--violet) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero p{font-size:19px;line-height:1.7;color:var(--muted);max-width:620px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .button{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 20px;border-radius:15px;text-decoration:none;font-weight:850;
+      border:1px solid var(--line);transition:transform .22s ease,box-shadow .22s ease,background .22s ease
+    }
+    .button:hover{transform:translateY(-2px)}
+    .button.primary{
+      background:linear-gradient(135deg,var(--gold),var(--orange));
+      color:#241039;border-color:transparent;box-shadow:0 16px 38px rgba(255,216,107,.32)
+    }
+    .button.secondary{background:rgba(255,255,255,.05);color:var(--cream)}
+    .hero-visual{
+      position:relative;isolation:isolate;
+    }
+    .hero-visual:before{
+      content:"";position:absolute;inset:8% -8% -8% 8%;z-index:-1;
+      background:radial-gradient(circle at 50% 45%,rgba(255,216,107,.2),rgba(141,77,255,.2) 42%,transparent 70%);
+      filter:blur(34px)
+    }
+    .hero-card{
+      position:relative;border:1px solid rgba(255,216,107,.18);
+      border-radius:36px;padding:14px;
+      background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+      box-shadow:0 30px 95px rgba(17,5,45,.6);
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(135deg,rgba(255,244,190,.13),transparent 30%,transparent 70%,rgba(141,77,255,.12))
+    }
+    .hero-splash{
+      width:100%;display:block;aspect-ratio:2/3;object-fit:cover;
+      border-radius:25px;position:relative;z-index:1
+    }
+    .hero-badge{
+      position:absolute;left:-26px;bottom:54px;z-index:4;
+      display:flex;align-items:center;gap:12px;
+      padding:12px 16px 12px 12px;border-radius:20px;
+      background:rgba(16,3,31,.84);border:1px solid rgba(255,216,107,.2);
+      backdrop-filter:blur(16px);box-shadow:0 18px 42px rgba(0,0,0,.34)
+    }
+    .hero-badge img{
+      width:58px;height:58px;object-fit:cover;border-radius:16px;
+      box-shadow:0 0 24px rgba(255,216,107,.3)
+    }
+    .hero-badge strong{display:block;font-size:16px}
+    .hero-badge span{display:block;margin-top:4px;color:var(--muted);font-size:12px;font-weight:700}
+    section{padding:78px 0}
+    .section-head{max-width:760px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(34px,5vw,56px);margin:0 0 12px;letter-spacing:-.035em;color:var(--cream)}
+    .section-head p{color:var(--muted);font-size:17px;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;
+      backdrop-filter:blur(14px);box-shadow:0 14px 42px rgba(0,0,0,.18)
+    }
+    .card .icon{
+      width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
+      font-size:23px;background:linear-gradient(135deg,rgba(255,216,107,.2),rgba(232,62,156,.16));
+      border:1px solid rgba(255,216,107,.14)
+    }
+    .card h3{margin:18px 0 10px;font-size:21px;color:var(--cream)}
+    .card p{margin:0;color:var(--muted);line-height:1.65}
+    .lang-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px}
+    .lang-pill{
+      border:1px solid var(--line);background:rgba(255,216,107,.05);
+      border-radius:18px;padding:18px;text-align:center;font-weight:800;color:var(--cream)
+    }
+    .privacy-box{
+      display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;
+      padding:34px;border-radius:28px;background:
+      linear-gradient(135deg,rgba(255,216,107,.14),rgba(232,62,156,.12),rgba(141,77,255,.14));
+      border:1px solid rgba(255,216,107,.18)
+    }
+    footer{padding:36px 0 50px;border-top:1px solid var(--line);color:#b3a8cc}
+    .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    .footer-links a{text-decoration:none}
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;min-height:auto;padding-top:58px}
+      .hero-copy{text-align:center}
+      .hero-brand{justify-content:center}
+      .hero p{margin-left:auto;margin-right:auto}
+      .hero-actions{justify-content:center}
+      .hero-visual{max-width:650px;margin:auto}
+      .hero-badge{left:18px}
+      .grid{grid-template-columns:1fr 1fr}
+      .lang-grid{max-width:none}
+    }
+    @media(max-width:640px){
+      .nav-links a:not(.nav-cta){display:none}
+      .hero{gap:42px;padding-top:46px}
+      .hero-brand img{width:62px;height:62px;border-radius:18px}
+      .hero-brand-text strong{font-size:23px}
+      .hero-badge{left:12px;right:12px;bottom:18px;justify-content:center}
+      .grid{grid-template-columns:1fr}
+      .privacy-box{grid-template-columns:1fr}
+      .button{width:100%}
+      section{padding:58px 0}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/lexivoc_app_icon.png" alt="LexiVoc app icon">
+        <span>LexiVoc</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#languages">Languages</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="mailto:uygulamadunyasi26@gmail.com">Support</a>
+      </div>
+    </div>
+  </nav>
+  <main id="top">
+    <div class="container hero">
+      <div class="hero-copy">
+        <div class="hero-brand">
+          <img src="assets/lexivoc_app_icon.png" alt="LexiVoc app icon">
+          <div class="hero-brand-text">
+            <strong>LexiVoc</strong>
+            <span>Word Wheel & Puzzle Game</span>
+          </div>
+        </div>
+        <div class="eyebrow">Spin • Connect • Discover • Collect</div>
+        <h1>Spin the wheel.<span>Find the words.</span></h1>
+        <p>
+          LexiVoc is a magical word puzzle game. Connect letters on the wheel,
+          hunt hidden words in the grid, travel from city to city and grow a
+          collection of thousands of words. Easy to learn, hard to put down.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#features">Explore LexiVoc</a>
+          <a class="button secondary" href="mailto:uygulamadunyasi26@gmail.com">Contact Support</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img class="hero-splash" src="assets/lexivoc_splash_logo.png" alt="LexiVoc logo with letter tiles rising from a magical book">
+          <div class="hero-badge">
+            <img src="assets/lexivoc_app_icon.png" alt="">
+            <div>
+              <strong>Challenge your vocabulary.</strong>
+              <span>Connect letters, clear the board and chase every hidden word.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Two modes, endless words.</h2>
+          <p>Spin the letter wheel, scan the grid, complete daily challenges and fill your word collection one discovery at a time.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🎡</div>
+            <h3>Word Wheel</h3>
+            <p>Swipe to connect letters on the wheel and fill every word on the board. Same letters, endless combinations.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🔍</div>
+            <h3>Word Hunt</h3>
+            <p>Scan the letter grid to spot hidden words and test your eyes in a completely different kind of challenge.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🗺️</div>
+            <h3>Cities and worlds</h3>
+            <p>Progress through hundreds of levels across cities and themed worlds with new categories and rising difficulty.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📖</div>
+            <h3>Word collection</h3>
+            <p>Every new word you find becomes a card in your collection. Can you complete the archive of 7,500+ cards?</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎯</div>
+            <h3>Daily challenges</h3>
+            <p>A fresh puzzle every day with streak rewards, plus achievements that earn you coins and boosters.</p>
+          </article>
+          <article class="card">
+            <div class="icon">💡</div>
+            <h3>Helpful boosters</h3>
+            <p>Stuck on a level? Word reveal, letter reveal and shadow letters help you through the toughest puzzles.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="languages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Available in two languages.</h2>
+          <p>LexiVoc supports localized app experiences and store content for the following languages.</p>
+        </div>
+        <div class="lang-grid">
+          <div class="lang-pill">Türkçe</div>
+          <div class="lang-pill">English</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="privacy-box">
+          <div>
+            <h2 style="margin:0 0 10px;font-size:34px;color:var(--cream)">Privacy and support</h2>
+            <p style="margin:0;color:var(--muted);line-height:1.7">
+              Learn how third-party services may process information and how to contact us for support or privacy requests.
+            </p>
+          </div>
+          <a class="button primary" href="privacy.html">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 LexiVoc. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:uygulamadunyasi26@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -137,12 +137,18 @@
       content:"";position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(135deg,rgba(255,244,190,.13),transparent 30%,transparent 70%,rgba(141,77,255,.12))
     }
-    .hero-splash{
-      width:100%;display:block;aspect-ratio:2/3;object-fit:cover;
-      border-radius:25px;position:relative;z-index:1
+    .hero-art{
+      position:relative;z-index:1;
+      width:min(100%, 344px);margin-inline:auto;overflow:hidden;border-radius:25px
+    }
+    .hero-splash{display:block;width:100%;height:auto}
+    .hero-mascot{
+      position:absolute;right:5.4%;bottom:12.24%;width:28.17%;height:auto;
+      pointer-events:none
     }
     .hero-badge{
-      position:absolute;left:-26px;bottom:54px;z-index:4;
+      position:relative;z-index:2;width:fit-content;max-width:100%;
+      margin:12px auto 0;
       display:flex;align-items:center;gap:12px;
       padding:12px 16px 12px 12px;border-radius:20px;
       background:rgba(16,3,31,.84);border:1px solid rgba(255,216,107,.2);
@@ -192,7 +198,6 @@
       .hero p{margin-left:auto;margin-right:auto}
       .hero-actions{justify-content:center}
       .hero-visual{max-width:650px;margin:auto}
-      .hero-badge{left:18px}
       .grid{grid-template-columns:1fr 1fr}
       .lang-grid{max-width:none}
     }
@@ -201,7 +206,7 @@
       .hero{gap:42px;padding-top:46px}
       .hero-brand img{width:62px;height:62px;border-radius:18px}
       .hero-brand-text strong{font-size:23px}
-      .hero-badge{left:12px;right:12px;bottom:18px;justify-content:center}
+      .hero-badge{justify-content:center}
       .grid{grid-template-columns:1fr}
       .privacy-box{grid-template-columns:1fr}
       .button{width:100%}
@@ -248,7 +253,10 @@
       </div>
       <div class="hero-visual">
         <div class="hero-card">
-          <img class="hero-splash" src="assets/lexivoc_splash_logo.png" alt="LexiVoc logo with letter tiles rising from a magical book">
+          <div class="hero-art">
+            <img class="hero-splash" src="assets/lexivoc_splash_107.png" width="852" height="1846" fetchpriority="high" alt="LexiVoc logo and colorful letter tiles rising from an open book">
+            <img class="hero-mascot" src="assets/lexivoc_splash_mascot_107.png" width="480" height="480" alt="">
+          </div>
           <div class="hero-badge">
             <img src="assets/lexivoc_app_icon.png" alt="">
             <div>
